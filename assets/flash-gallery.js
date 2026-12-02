@@ -1,4 +1,5 @@
 // Fills the flash page from the public flash.json feed, using the portfolio gallery cards and lightbox.
+// The feed supplies designs only; all page wording comes from the CMS (data-text), so feed.info and feed.event are ignored.
 // Feed shape: { version, updatedAt, event, items:[{ code, name, image, price, kind, sheet, status }] }
 // All feed values are written with textContent / attributes (never innerHTML).
 (function () {
@@ -13,7 +14,6 @@
     { kind: 'limited', title: T.flashLimitedTitle, sub: T.flashLimitedSub },
     { kind: 'one-off', title: T.flashUniqueTitle, sub: T.flashUniqueSub }
   ];
-  var DEFAULT_INFO = T.flashInfoFallback || '';
   var feedUrl = new URL(root.getAttribute('data-feed'), window.location.href);
 
   function el(tag, className, text) {
@@ -143,10 +143,6 @@
   function show(feed) {
     var raw = feed && Array.isArray(feed.items) ? feed.items : [];
     var items = raw.map(normalize).filter(Boolean);
-    if (feed && feed.event) document.title = feed.event + ' / ' + document.title;
-    var info = document.getElementById('flashInfo');
-    var text = feed && typeof feed.info === 'string' && feed.info.trim() ? feed.info.trim() : DEFAULT_INFO;
-    if (info) { info.textContent = text; info.hidden = false; }
     if (!items.length) { note.textContent = T.flashEmpty; return; }
     note.hidden = true;
     var mode = 0, button = el('button', 'scale-btn sort-btn');

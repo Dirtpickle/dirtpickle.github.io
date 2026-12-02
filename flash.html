@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/gallery-scale.css?v=1796160851462"><style>.gallery-open img{object-fit:contain;filter:none;background:var(--surf2)}.gallery-open:hover img{transform:none;filter:none}.gi-shade{display:none}.gi-label{flex-direction:row;align-items:center;gap:8px;padding:2px 8px;white-space:nowrap;overflow:hidden;background:rgba(0,0,0,.9)}.gi-label .gi-title,.gi-label .gi-tag{font-size:11px;line-height:1.3;margin:0;overflow:hidden;text-overflow:ellipsis}.flash-item .gi-title.flash-code{font-size:11px}.flash-item .gi-tag{font-size:11px}</style>
+  <link rel="stylesheet" href="assets/gallery-scale.css?v=1796238258450"><style>.gallery-open img{object-fit:contain;filter:none;background:var(--surf2)}.gallery-open:hover img{transform:none;filter:none}.gi-shade{display:none}.gi-label{flex-direction:row;align-items:center;gap:8px;padding:2px 8px;white-space:nowrap;overflow:hidden;background:rgba(0,0,0,.9)}.gi-label .gi-title,.gi-label .gi-tag{font-size:11px;line-height:1.3;margin:0;overflow:hidden;text-overflow:ellipsis}.flash-item .gi-title.flash-code{font-size:11px}.flash-item .gi-tag{font-size:11px}</style>
   <style>:root{--bg:#000000;--surf:#0f0f0f;--surf2:#1a1a1a;--bdr:#2a2a2a;--txt:#f5f5f5;--dim:#9a9a9a;--brt:#ffffff;--acc:#ff2d55;--acc2:#64d2ff;--grn:#30d158;}
   .flash-sections{background:var(--bg);padding:0 0 20px}
   .flash-note{margin:0;padding:30px 24px;text-align:center;font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--txt)}
@@ -28,8 +28,10 @@
   .flash-item .gi-badge-text{display:inline}
   .gi-badge.flash-kind-repeatable{border-color:rgba(255,255,255,.35);color:var(--txt);font-size:11px}
   .gi-badge.flash-kind-one-off,.gi-badge.flash-kind-limited{font-size:11px}
-  .flash-share{position:absolute;bottom:6px;right:6px;z-index:3;width:30px;height:30px;display:grid;place-items:center;padding:0;border:0;background:none;color:#fff;cursor:pointer;filter:drop-shadow(0 0 3px rgba(0,0,0,.9))}
-  .flash-share.copied::after{content:attr(data-copied);position:absolute;bottom:34px;right:0;white-space:nowrap;font:11px 'Share Tech Mono',monospace;background:rgba(0,0,0,.9);color:var(--brt);padding:3px 7px;border-radius:4px}
+  .flash-item .gi-label{box-sizing:border-box;height:26px;justify-content:flex-start;align-items:center;padding-top:0;padding-bottom:0;padding-right:36px}
+  .flash-share{position:absolute;bottom:0;right:4px;z-index:3;width:28px;height:26px;display:grid;place-items:center;padding:0;border:0;background:none;color:#fff;cursor:pointer;filter:drop-shadow(0 0 3px rgba(0,0,0,.9))}
+  .flash-share svg{display:block}
+  .flash-share.copied::after{content:attr(data-copied);position:absolute;bottom:30px;right:0;white-space:nowrap;font:11px 'Share Tech Mono',monospace;background:rgba(0,0,0,.9);color:var(--brt);padding:3px 7px;border-radius:4px}
   .flash-tags{display:flex;flex-wrap:wrap;gap:8px;max-width:1200px;margin:0 auto;padding:16px 24px 0}
   .flash-tag-btn{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:var(--txt);cursor:pointer}
   .flash-tag-btn.on{border-color:var(--acc);color:var(--brt);background:rgba(0,0,0,.6)}
@@ -65,8 +67,8 @@
       </div>
     </section>
     <div class="scale-bar" id="scaleBar" data-default="medium"><button class="scale-btn" type="button" id="scaleCycle" aria-label="Change picture size"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button></div>
-    <div class="flash-sections" id="flashSections" data-feed="/dirtpickle-intake/flash/flash.json" data-text="{&quot;flashRepeatableTitle&quot;:&quot;Repeatable flash&quot;,&quot;flashRepeatableSub&quot;:&quot;Can be tattooed more than once.&quot;,&quot;flashLimitedTitle&quot;:&quot;Limited edition flash&quot;,&quot;flashLimitedSub&quot;:&quot;A set number of each will be done. When they are gone, they are gone.&quot;,&quot;flashUniqueTitle&quot;:&quot;Unique flash&quot;,&quot;flashUniqueSub&quot;:&quot;Only one of each will ever be done. Once it is sold, it is gone.&quot;,&quot;flashInfoFallback&quot;:&quot;Claim a design in person at the shop.&quot;,&quot;flashLoading&quot;:&quot;Loading flash...&quot;,&quot;flashEmpty&quot;:&quot;No flash available right now. Check back soon.&quot;,&quot;flashError&quot;:&quot;Flash is not available right now. Please try again later.&quot;,&quot;flashSortFeatured&quot;:&quot;Sort: Featured&quot;,&quot;flashSortLow&quot;:&quot;Price: Low to high&quot;,&quot;flashSortHigh&quot;:&quot;Price: High to low&quot;,&quot;flashTagAll&quot;:&quot;All&quot;,&quot;flashLabelRepeatable&quot;:&quot;Repeatable&quot;,&quot;flashLabelLimited&quot;:&quot;Limited edition&quot;,&quot;flashLabelUnique&quot;:&quot;Unique&quot;,&quot;flashLabelSold&quot;:&quot;Sold&quot;,&quot;flashLabelSoldOut&quot;:&quot;Sold out&quot;,&quot;flashLabelHold&quot;:&quot;On hold&quot;,&quot;flashLeft&quot;:&quot;left&quot;,&quot;flashOf&quot;:&quot;of&quot;,&quot;flashShare&quot;:&quot;Link copied&quot;}">
-      <p class="flash-info" id="flashInfo" hidden></p>
+    <div class="flash-sections" id="flashSections" data-feed="/dirtpickle-intake/flash/flash.json" data-text="{&quot;flashRepeatableTitle&quot;:&quot;Repeatable flash&quot;,&quot;flashRepeatableSub&quot;:&quot;Can be tattooed more than once.&quot;,&quot;flashLimitedTitle&quot;:&quot;Limited edition flash&quot;,&quot;flashLimitedSub&quot;:&quot;A set number of each will be done. When they are gone, they are gone.&quot;,&quot;flashUniqueTitle&quot;:&quot;Unique flash&quot;,&quot;flashUniqueSub&quot;:&quot;Only one of each will ever be done. Once it is sold, it is gone.&quot;,&quot;flashInfo&quot;:&quot;Claim a design in person at the shop. Place a 50% deposit to hold a Unique or Limited edition design. Without a deposit, it goes to whoever gets it tattooed first.&quot;,&quot;flashLoading&quot;:&quot;Loading flash...&quot;,&quot;flashEmpty&quot;:&quot;No flash available right now. Check back soon.&quot;,&quot;flashError&quot;:&quot;Flash is not available right now. Please try again later.&quot;,&quot;flashSortFeatured&quot;:&quot;Sort: Featured&quot;,&quot;flashSortLow&quot;:&quot;Price: Low to high&quot;,&quot;flashSortHigh&quot;:&quot;Price: High to low&quot;,&quot;flashTagAll&quot;:&quot;All&quot;,&quot;flashLabelRepeatable&quot;:&quot;Repeatable&quot;,&quot;flashLabelLimited&quot;:&quot;Limited edition&quot;,&quot;flashLabelUnique&quot;:&quot;Unique&quot;,&quot;flashLabelSold&quot;:&quot;Sold&quot;,&quot;flashLabelSoldOut&quot;:&quot;Sold out&quot;,&quot;flashLabelHold&quot;:&quot;On hold&quot;,&quot;flashLeft&quot;:&quot;left&quot;,&quot;flashOf&quot;:&quot;of&quot;,&quot;flashShare&quot;:&quot;Link copied&quot;}">
+      <p class="flash-info" id="flashInfo">Claim a design in person at the shop. Place a 50% deposit to hold a Unique or Limited edition design. Without a deposit, it goes to whoever gets it tattooed first.</p>
       <p class="flash-note" id="flashNote">Loading flash...</p>
     </div>
 
@@ -85,6 +87,6 @@
   </div>
   <script src="assets/lightbox.js"></script>
   <script src="assets/flash-gallery.js"></script>
-  <script src="assets/gallery-scale.js?v=1796160851462"></script>
+  <script src="assets/gallery-scale.js?v=1796238258450"></script>
 </body>
 </html>

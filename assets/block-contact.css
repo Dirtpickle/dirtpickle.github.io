@@ -1,0 +1,19 @@
+.contact-block{width:100%;max-width:640px;margin:28px auto;box-sizing:border-box;text-align:left}
+.dp .contact-block{padding:0 16px}
+.contact-block h2{margin:0 0 6px;font:900 28px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;text-align:center;color:var(--txt)}
+.contact-block .contact-intro{margin:0 0 16px;text-align:center;font:14px 'Share Tech Mono',monospace;color:var(--dim)}
+.contact-block .contact-form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:20px;background:var(--surf);border:1px solid var(--bdr);border-radius:10px}
+.contact-block .contact-form label{display:flex;flex-direction:column;gap:6px;grid-column:auto}
+.contact-block .contact-form span{font:10px 'Share Tech Mono',monospace;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.contact-block .contact-form input,.contact-block .contact-form select,.contact-block .contact-form textarea{box-sizing:border-box;width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--bdr);padding:12px;border-radius:6px;font:16px 'Barlow',sans-serif}
+.contact-block .contact-form textarea{resize:vertical;min-height:120px}
+.contact-block .contact-form input:focus,.contact-block .contact-form select:focus,.contact-block .contact-form textarea:focus{border-color:var(--acc)}
+.contact-block .form-honeypot{position:absolute;left:-9999px;opacity:0}
+.contact-block .submit-btn{padding:14px 20px;background:var(--acc);border:0;border-radius:8px;color:var(--bg);font:700 18px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.contact-block .submit-btn:disabled{opacity:.6;cursor:default}
+.contact-block .btn-loading{display:none}
+.contact-block .is-loading .btn-text{display:none}
+.contact-block .is-loading .btn-loading{display:inline}
+.contact-block .form-status{padding:10px 12px;border:1px solid var(--acc);border-radius:6px;color:var(--acc);font:13px 'Share Tech Mono',monospace;text-align:center}
+.contact-block .form-status[hidden]{display:none}
+.contact-block .form-status.is-error{border-color:#ff6b6b;color:#ff6b6b}

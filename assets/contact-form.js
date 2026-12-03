@@ -2,7 +2,9 @@
 // stays on your site (no redirect to a Formspree page).
 (function () {
   var form = document.getElementById('contact-form');
-  if (!form) return;
+  // A page may include this script twice (page template and contact block): bind once.
+  if (!form || form.getAttribute('data-bound')) return;
+  form.setAttribute('data-bound', '1');
 
   var button = form.querySelector('.submit-btn');
   var status = document.getElementById('form-status');

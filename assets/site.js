@@ -1,7 +1,7 @@
 (function () {
   const items = window.PORTFOLIO_ITEMS || [];
   const filters = window.PORTFOLIO_FILTERS || [];
-  const gallery = document.querySelector('.gallery');
+  const gallery = document.querySelector('.gallery:not(.flash-gallery)');
   const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
   const filterToggle = document.querySelector('.filter-menu-toggle');
   const filterBar = document.getElementById('filterBar');
@@ -21,7 +21,7 @@
   }
 
   function applyFilter(filter) {
-    const cards = Array.from(document.querySelectorAll('.gallery-item'));
+    const cards = gallery ? Array.from(gallery.querySelectorAll('.gallery-item')) : [];
     cards.forEach(card => {
       const item = items[Number(card.dataset.index)];
       const shouldShow = itemMatches(item, filter);

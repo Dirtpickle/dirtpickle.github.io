@@ -10,34 +10,37 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/gallery-scale.css?v=1796238258450"><style>.gallery-open img{object-fit:contain;filter:none;background:var(--surf2)}.gallery-open:hover img{transform:none;filter:none}.gi-shade{display:none}.gi-label{flex-direction:row;align-items:center;gap:8px;padding:2px 8px;white-space:nowrap;overflow:hidden;background:rgba(0,0,0,.9)}.gi-label .gi-title,.gi-label .gi-tag{font-size:11px;line-height:1.3;margin:0;overflow:hidden;text-overflow:ellipsis}.flash-item .gi-title.flash-code{font-size:11px}.flash-item .gi-tag{font-size:11px}</style>
-  <style>:root{--bg:#000000;--surf:#0f0f0f;--surf2:#1a1a1a;--bdr:#2a2a2a;--txt:#f5f5f5;--dim:#9a9a9a;--brt:#ffffff;--acc:#ff2d55;--acc2:#64d2ff;--grn:#30d158;}
-  .flash-sections{background:var(--bg);padding:0 0 20px}
-  .flash-note{margin:0;padding:30px 24px;text-align:center;font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--txt)}
-  .flash-head{padding:26px 24px 6px;max-width:1200px;margin:0 auto}
-  .flash-head h2{margin:0;font:900 28px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--brt)}
-  .flash-head p{margin:6px 0 0;font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--txt)}
-  .flash-section + .flash-section{border-top:1px solid rgba(255,255,255,.08);margin-top:14px}
-  .flash-gallery{padding-top:14px}
-  .flash-item .gi-title.flash-code{font-size:20px}
-  .flash-item .gi-tag{font-size:12px}
-  .flash-placeholder{display:grid;place-items:center;width:100%;height:100%;font:900 34px 'Barlow Condensed',sans-serif;color:var(--acc)}
-  .flash-item.is-sold img,.flash-item.is-sold .flash-placeholder{filter:grayscale(1) brightness(.85)}
-  .flash-item.is-hold img,.flash-item.is-hold .flash-placeholder{filter:sepia(1) saturate(2.5) hue-rotate(-12deg) brightness(.95)}
-  .flash-item .gi-badge{display:inline-block;background:rgba(0,0,0,.85);border:1px solid var(--acc);border-radius:4px;padding:3px 7px;font-size:11px;line-height:1.2;text-shadow:none;overflow:visible}
-  .flash-item .gi-badge-text{display:inline}
-  .gi-badge.flash-kind-repeatable{border-color:rgba(255,255,255,.35);color:var(--txt);font-size:11px}
-  .gi-badge.flash-kind-one-off,.gi-badge.flash-kind-limited{font-size:11px}
-  .flash-item .gi-label{box-sizing:border-box;height:26px;justify-content:flex-start;align-items:center;padding-top:0;padding-bottom:0;padding-right:36px}
-  .flash-share{position:absolute;bottom:0;right:4px;z-index:3;width:28px;height:26px;display:grid;place-items:center;padding:0;border:0;background:none;color:#fff;cursor:pointer;filter:drop-shadow(0 0 3px rgba(0,0,0,.9))}
-  .flash-share svg{display:block}
-  .flash-share.copied::after{content:attr(data-copied);position:absolute;bottom:30px;right:0;white-space:nowrap;font:11px 'Share Tech Mono',monospace;background:rgba(0,0,0,.9);color:var(--brt);padding:3px 7px;border-radius:4px}
-  .flash-tags{display:flex;flex-wrap:wrap;gap:8px;max-width:1200px;margin:0 auto;padding:16px 24px 0}
-  .flash-tag-btn{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:var(--txt);cursor:pointer}
-  .flash-tag-btn.on{border-color:var(--acc);color:var(--brt);background:rgba(0,0,0,.6)}
-  .flash-info{margin:0 auto;max-width:760px;padding:18px 24px 4px;text-align:center;font-family:'Share Tech Mono',monospace;font-size:12px;line-height:1.6;color:var(--txt)}
-  .gi-badge.flash-status-sold{border-color:#ff4d4d;color:#ff4d4d;font-size:11px}
-  .gi-badge.flash-status-hold{font-size:11px}
+  <link rel="stylesheet" href="assets/gallery-scale.css?v=1796295567815"><style>.gallery-open img{object-fit:contain;filter:none;background:var(--surf2)}.gallery-open:hover img{transform:none;filter:none}.gi-shade{display:none}.gi-label{flex-direction:row;align-items:center;gap:8px;padding:2px 8px;white-space:nowrap;overflow:hidden;background:rgba(0,0,0,.9)}.gi-label .gi-title,.gi-label .gi-tag{font-size:11px;line-height:1.3;margin:0;overflow:hidden;text-overflow:ellipsis}.flash-item .gi-title.flash-code{font-size:11px}.flash-item .gi-tag{font-size:11px}</style>
+
+  <style>:root{--bg:#000000;--surf:#0f0f0f;--surf2:#1a1a1a;--bdr:#2a2a2a;--txt:#f5f5f5;--dim:#9a9a9a;--brt:#ffffff;--acc:#ff2d55;--acc2:#64d2ff;--grn:#30d158;}.flash-sections{background:var(--bg);padding:0 0 20px}
+.flash-note{margin:0;padding:30px 24px;text-align:center;font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--txt)}
+.flash-head{padding:26px 24px 6px;max-width:1200px;margin:0 auto}
+.flash-head h2{margin:0;font:900 28px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--brt)}
+.flash-head p{margin:6px 0 0;font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--txt)}
+.flash-section + .flash-section{border-top:1px solid rgba(255,255,255,.08);margin-top:14px}
+.flash-gallery{padding-top:14px}
+.flash-item .gi-title.flash-code{font-size:20px}
+.flash-item .gi-tag{font-size:12px}
+.flash-placeholder{display:grid;place-items:center;width:100%;height:100%;font:900 34px 'Barlow Condensed',sans-serif;color:var(--acc)}
+.flash-item.is-sold img,.flash-item.is-sold .flash-placeholder{filter:grayscale(1) brightness(.85)}
+.flash-item.is-hold img,.flash-item.is-hold .flash-placeholder{filter:sepia(1) saturate(2.5) hue-rotate(-12deg) brightness(.95)}
+.flash-item .gi-badge{display:inline-block;background:rgba(0,0,0,.85);border:1px solid var(--acc);border-radius:4px;padding:3px 7px;font-size:11px;line-height:1.2;text-shadow:none;overflow:visible}
+.flash-item .gi-badge-text{display:inline}
+.gi-badge.flash-kind-repeatable{border-color:rgba(255,255,255,.35);color:var(--txt);font-size:11px}
+.gi-badge.flash-kind-one-off,.gi-badge.flash-kind-limited{font-size:11px}
+.flash-item .gi-label{box-sizing:border-box;height:26px;justify-content:flex-start;align-items:center;padding-top:0;padding-bottom:0;padding-right:36px}
+.flash-share{position:absolute;bottom:0;right:4px;z-index:3;width:28px;height:26px;display:grid;place-items:center;padding:0;border:0;background:none;color:#fff;cursor:pointer;filter:drop-shadow(0 0 3px rgba(0,0,0,.9))}
+.flash-share svg{display:block}
+.flash-share.copied::after{content:attr(data-copied);position:absolute;bottom:30px;right:0;white-space:nowrap;font:11px 'Share Tech Mono',monospace;background:rgba(0,0,0,.9);color:var(--brt);padding:3px 7px;border-radius:4px}
+.flash-tags{display:flex;flex-wrap:wrap;gap:8px;max-width:1200px;margin:0 auto;padding:16px 24px 0}
+.flash-tag-btn{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:var(--txt);cursor:pointer}
+.flash-tag-btn.on{border-color:var(--acc);color:var(--brt);background:rgba(0,0,0,.6)}
+.flash-info{margin:0 auto;max-width:760px;padding:18px 24px 4px;text-align:center;font-family:'Share Tech Mono',monospace;font-size:12px;line-height:1.6;color:var(--txt)}
+.gi-badge.flash-status-sold{border-color:#ff4d4d;color:#ff4d4d;font-size:11px}
+.gi-badge.flash-status-hold{font-size:11px}
+.flash-block>h2{margin:28px 0 0;padding:0 24px;text-align:center;font:900 34px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--txt)}
+.flash-block .scale-bar{display:flex;justify-content:flex-end;max-width:1200px;margin:0 auto;padding:12px 24px 0}
+.flash-block .sort-btn{min-height:44px;padding:0 14px;color:var(--txt);background:var(--surf);border:1px solid var(--bdr);border-radius:8px;font:12px 'Share Tech Mono',monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 </style>
 </head>
 <body>
@@ -66,11 +69,13 @@
 
       </div>
     </section>
+
     <div class="scale-bar" id="scaleBar" data-default="medium"><button class="scale-btn" type="button" id="scaleCycle" aria-label="Change picture size"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button></div>
     <div class="flash-sections" id="flashSections" data-feed="/dirtpickle-intake/flash/flash.json" data-text="{&quot;flashRepeatableTitle&quot;:&quot;Repeatable flash&quot;,&quot;flashRepeatableSub&quot;:&quot;Can be tattooed more than once.&quot;,&quot;flashLimitedTitle&quot;:&quot;Limited edition flash&quot;,&quot;flashLimitedSub&quot;:&quot;A set number of each will be done. When they are gone, they are gone.&quot;,&quot;flashUniqueTitle&quot;:&quot;Unique flash&quot;,&quot;flashUniqueSub&quot;:&quot;Only one of each will ever be done. Once it is sold, it is gone.&quot;,&quot;flashInfo&quot;:&quot;Claim a design in person at the shop. Place a 50% deposit to hold a Unique or Limited edition design. Without a deposit, it goes to whoever gets it tattooed first.&quot;,&quot;flashLoading&quot;:&quot;Loading flash...&quot;,&quot;flashEmpty&quot;:&quot;No flash available right now. Check back soon.&quot;,&quot;flashError&quot;:&quot;Flash is not available right now. Please try again later.&quot;,&quot;flashSortFeatured&quot;:&quot;Sort: Featured&quot;,&quot;flashSortLow&quot;:&quot;Price: Low to high&quot;,&quot;flashSortHigh&quot;:&quot;Price: High to low&quot;,&quot;flashTagAll&quot;:&quot;All&quot;,&quot;flashLabelRepeatable&quot;:&quot;Repeatable&quot;,&quot;flashLabelLimited&quot;:&quot;Limited edition&quot;,&quot;flashLabelUnique&quot;:&quot;Unique&quot;,&quot;flashLabelSold&quot;:&quot;Sold&quot;,&quot;flashLabelSoldOut&quot;:&quot;Sold out&quot;,&quot;flashLabelHold&quot;:&quot;On hold&quot;,&quot;flashLeft&quot;:&quot;left&quot;,&quot;flashOf&quot;:&quot;of&quot;,&quot;flashShare&quot;:&quot;Link copied&quot;}">
       <p class="flash-info" id="flashInfo">Claim a design in person at the shop. Place a 50% deposit to hold a Unique or Limited edition design. Without a deposit, it goes to whoever gets it tattooed first.</p>
       <p class="flash-note" id="flashNote">Loading flash...</p>
     </div>
+
 
     <footer class="footer" id="contact">
       <div class="footer-logo">Dirtpickle the Artist</div>
@@ -87,6 +92,7 @@
   </div>
   <script src="assets/lightbox.js"></script>
   <script src="assets/flash-gallery.js"></script>
-  <script src="assets/gallery-scale.js?v=1796238258450"></script>
+  <script src="assets/gallery-scale.js?v=1796295567815"></script>
+
 </body>
 </html>

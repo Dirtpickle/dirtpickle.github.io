@@ -1,0 +1,9 @@
+.audio-block{width:100%;max-width:760px;margin:24px auto;box-sizing:border-box;text-align:left}
+.dp .audio-block{padding:0 16px}
+.audio-block ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.audio-track{display:grid;gap:10px;padding:14px 16px;background:var(--surf);border:1px solid var(--bdr);border-radius:10px}
+.audio-text{display:grid;gap:2px}
+.audio-text:empty{display:none}
+.audio-text strong{font:700 20px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
+.audio-text span{font:12px 'Share Tech Mono',monospace;color:var(--dim)}
+.audio-track audio{width:100%;color-scheme:dark}

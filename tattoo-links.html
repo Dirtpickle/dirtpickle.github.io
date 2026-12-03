@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dirtpickle / Tattoo</title>
+  <meta name="description" content="Dirtpickle tattoos by Mike Peterson: see the work, browse available flash and request an appointment.">
+  <meta property="og:title" content="Dirtpickle">
+  <meta property="og:description" content="Dirtpickle tattoos by Mike Peterson: see the work, browse available flash and request an appointment.">
+  <link rel="canonical" href="https://dirtpickle.com/tattoo-links">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@600;900&family=Barlow:wght@400&display=swap" rel="stylesheet">
+  <style>:root{--bg:#000000;--surf:#0f0f0f;--surf2:#1a1a1a;--bdr:#2a2a2a;--txt:#f5f5f5;--dim:#9a9a9a;--acc:#ff2d55}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,color-mix(in srgb,var(--acc) 18%,var(--bg)) 0%,var(--bg) 55%);color:var(--txt);font-family:'Barlow',sans-serif;display:flex;justify-content:center;padding:48px 16px}
+main{width:100%;max-width:480px;text-align:center}
+.avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 16px;background:var(--surf2);border:2px solid var(--acc);display:grid;place-items:center;font:900 40px 'Barlow Condensed',sans-serif;color:var(--acc);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:contain}
+.title-img{display:block;margin:0 auto;max-width:100%;height:110px;width:auto;object-fit:contain}
+h1{margin:0;font:900 40px/1 'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.tag{margin:8px 0 32px;font:14px 'Share Tech Mono',monospace;color:var(--dim)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+a.link{display:block;padding:16px 20px;background:var(--surf);border:1px solid var(--bdr);border-radius:10px;color:var(--txt);text-decoration:none;font:600 20px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;transition:transform .12s,border-color .12s,background .12s}
+a.link small{display:block;margin-top:2px;font:12px 'Share Tech Mono',monospace;letter-spacing:0;text-transform:none;color:var(--dim)}
+a.link:hover,a.link:focus-visible{transform:translateY(-2px);border-color:var(--acc);background:var(--surf2);outline:none}
+a.link.primary{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+a.link.primary small{color:var(--bg);opacity:.7}
+.contact{margin-top:36px;text-align:left}
+.contact h2{margin:0 0 4px;font:900 28px/1 'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;text-align:center}
+.contact .intro{margin:0 0 16px;text-align:center;font:14px 'Share Tech Mono',monospace;color:var(--dim)}
+.contact-form{display:grid;gap:12px;padding:20px;background:var(--surf);border:1px solid var(--bdr);border-radius:10px}
+.contact-form label{display:flex;flex-direction:column;gap:6px}
+.contact-form span{font:10px 'Share Tech Mono',monospace;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--bdr);padding:12px;border-radius:6px;font:16px 'Barlow',sans-serif;outline:0}
+.contact-form textarea{resize:vertical;min-height:120px}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--acc)}
+.form-honeypot{position:absolute;left:-9999px;opacity:0}
+.submit-btn{padding:14px 20px;background:var(--acc);border:0;border-radius:8px;color:var(--bg);font:700 18px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.submit-btn:disabled{opacity:.6;cursor:default}
+.btn-loading{display:none}.is-loading .btn-text{display:none}.is-loading .btn-loading{display:inline}
+.form-status.is-error{border-color:#ff6b6b;color:#ff6b6b}
+.form-status{padding:10px 12px;border:1px solid var(--acc);border-radius:6px;color:var(--acc);font:13px 'Share Tech Mono',monospace;text-align:center}
+footer{margin-top:36px;font:12px 'Share Tech Mono',monospace;color:var(--dim)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a.link{padding:20px;font-size:24px}
+.hours{margin-top:28px;padding:18px 20px;background:var(--surf);border:1px solid var(--bdr);border-radius:10px}
+.hours h2{margin:0 0 10px;font:900 24px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.hours dl{margin:0 0 8px}
+.hours dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--bdr)}
+.hours dt{font-weight:600}
+.hours dd{margin:0;text-align:right}
+.hours p{margin:8px 0 0;font:14px 'Share Tech Mono',monospace;color:var(--dim)}
+#book{scroll-margin-top:12px}
+.contact-form{grid-template-columns:minmax(0,1fr)}
+.contact-form input[type="date"]{min-height:48px;color-scheme:dark}
+.contact-form input[type="file"]{padding:10px;font-size:14px}
+.uploads{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.file-list{grid-template-columns:minmax(0,1fr);gap:8px}
+.file-list li{display:flex;align-items:center;gap:10px;text-align:left;font-size:13px}
+.file-list img{width:48px;height:48px;object-fit:cover;border-radius:6px;flex:none}
+.file-list span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:none;font-size:12px}
+.file-list button{background:none;border:1px solid var(--bdr);border-radius:6px;color:var(--txt);padding:8px 10px;cursor:pointer}
+.no-upload{margin:0;font:13px 'Share Tech Mono',monospace;color:var(--dim)}
+.submit-btn span{font:inherit;color:inherit;letter-spacing:inherit}
+</style>
+
+</head>
+<body>
+  <main>
+    <div class="avatar"><img src="media/dirt.jpg" alt="Dirtpickle"></div>
+    <h1>Dirtpickle</h1>
+    <p class="tag">Tattoos by Mike Peterson</p>
+
+    <ul><li><a class="link primary" href="https://www.instagram.com/dirt.pickle/" rel="noopener noreferrer">Tattoo Gallery<small>@dirt.pickle on Instagram</small></a></li><li><a class="link primary" href="flash.html" rel="noopener noreferrer">Available Flash<small>Designs ready to tattoo</small></a></li><li><a class="link primary" href="#book" rel="noopener noreferrer">Book an Appointment<small>Send a request below</small></a></li></ul>
+    <section class="hours">
+      <h2>Tattooing Hours</h2>
+      <dl><div><dt>Saturday</dt><dd>10 AM–5 PM</dd></div><div><dt>Sunday</dt><dd>12 PM–5 PM</dd></div></dl>
+      <p>Walk-ins welcome</p><p>Other days by appointment</p>
+    </section>
+
+    <section class="contact" id="book">
+      <h2>Book an Appointment</h2>
+      <p class="intro">Tell me about your idea and the day you would like.</p>
+      <form id="booking-form" class="contact-form" action="https://formspree.io/f/xnngnkkn" method="POST"
+        data-delivery="formspree" data-max-files="5" data-max-file-bytes="5242880" data-max-total-bytes="15728640">
+        <label><span>Name *</span><input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+        <label><span>Email *</span><input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+        <label><span>Phone (optional)</span><input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>
+        <label class="contact-wide"><span>Tattoo idea or description *</span><textarea name="idea" rows="5" maxlength="3000" required></textarea></label>
+        <label><span>Approximate size *</span><input type="text" name="size" placeholder="e.g. 4 x 6 inches" maxlength="100" required></label>
+        <label><span>Body placement *</span><input type="text" name="placement" placeholder="e.g. outer forearm" maxlength="100" required></label>
+        <label><span>Preferred date *</span><input type="date" name="preferred_date" required></label>
+        <p class="no-upload">Have reference pictures? Mention it above and I will ask for them when I reply.</p>
+        <input type="text" name="_gotcha" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="_subject" value="New tattoo appointment request">
+        <button class="submit-btn" type="submit">
+          <span class="btn-text">Request Appointment</span>
+          <span class="btn-loading">Sending...</span>
+        </button>
+        <div id="booking-status" class="form-status" role="status" aria-live="polite" hidden></div>
+      </form>
+    </section>
+    <footer>&copy; 2026 Dirtpickle</footer>
+  </main>
+  <script src="assets/booking-images.js"></script>
+  <script src="assets/booking-form.js"></script>
+
+</body>
+</html>

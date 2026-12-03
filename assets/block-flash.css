@@ -1,0 +1,29 @@
+.flash-sections{background:var(--bg);padding:0 0 20px}
+.flash-note{margin:0;padding:30px 24px;text-align:center;font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--txt)}
+.flash-head{padding:26px 24px 6px;max-width:1200px;margin:0 auto}
+.flash-head h2{margin:0;font:900 28px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--brt)}
+.flash-head p{margin:6px 0 0;font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--txt)}
+.flash-section + .flash-section{border-top:1px solid rgba(255,255,255,.08);margin-top:14px}
+.flash-gallery{padding-top:14px}
+.flash-item .gi-title.flash-code{font-size:20px}
+.flash-item .gi-tag{font-size:12px}
+.flash-placeholder{display:grid;place-items:center;width:100%;height:100%;font:900 34px 'Barlow Condensed',sans-serif;color:var(--acc)}
+.flash-item.is-sold img,.flash-item.is-sold .flash-placeholder{filter:grayscale(1) brightness(.85)}
+.flash-item.is-hold img,.flash-item.is-hold .flash-placeholder{filter:sepia(1) saturate(2.5) hue-rotate(-12deg) brightness(.95)}
+.flash-item .gi-badge{display:inline-block;background:rgba(0,0,0,.85);border:1px solid var(--acc);border-radius:4px;padding:3px 7px;font-size:11px;line-height:1.2;text-shadow:none;overflow:visible}
+.flash-item .gi-badge-text{display:inline}
+.gi-badge.flash-kind-repeatable{border-color:rgba(255,255,255,.35);color:var(--txt);font-size:11px}
+.gi-badge.flash-kind-one-off,.gi-badge.flash-kind-limited{font-size:11px}
+.flash-item .gi-label{box-sizing:border-box;height:26px;justify-content:flex-start;align-items:center;padding-top:0;padding-bottom:0;padding-right:36px}
+.flash-share{position:absolute;bottom:0;right:4px;z-index:3;width:28px;height:26px;display:grid;place-items:center;padding:0;border:0;background:none;color:#fff;cursor:pointer;filter:drop-shadow(0 0 3px rgba(0,0,0,.9))}
+.flash-share svg{display:block}
+.flash-share.copied::after{content:attr(data-copied);position:absolute;bottom:30px;right:0;white-space:nowrap;font:11px 'Share Tech Mono',monospace;background:rgba(0,0,0,.9);color:var(--brt);padding:3px 7px;border-radius:4px}
+.flash-tags{display:flex;flex-wrap:wrap;gap:8px;max-width:1200px;margin:0 auto;padding:16px 24px 0}
+.flash-tag-btn{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:var(--txt);cursor:pointer}
+.flash-tag-btn.on{border-color:var(--acc);color:var(--brt);background:rgba(0,0,0,.6)}
+.flash-info{margin:0 auto;max-width:760px;padding:18px 24px 4px;text-align:center;font-family:'Share Tech Mono',monospace;font-size:12px;line-height:1.6;color:var(--txt)}
+.gi-badge.flash-status-sold{border-color:#ff4d4d;color:#ff4d4d;font-size:11px}
+.gi-badge.flash-status-hold{font-size:11px}
+.flash-block>h2{margin:28px 0 0;padding:0 24px;text-align:center;font:900 34px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--txt)}
+.flash-block .scale-bar{display:flex;justify-content:flex-end;max-width:1200px;margin:0 auto;padding:12px 24px 0}
+.flash-block .sort-btn{min-height:44px;padding:0 14px;color:var(--txt);background:var(--surf);border:1px solid var(--bdr);border-radius:8px;font:12px 'Share Tech Mono',monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}

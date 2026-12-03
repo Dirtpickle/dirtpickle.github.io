@@ -169,7 +169,8 @@
       });
     }
     button.addEventListener('click', function () { mode = (mode + 1) % MODES.length; draw(); });
-    var bar = document.getElementById('scaleBar');
+    // As a block on a portfolio page the sort button gets its own bar: the size bar belongs to that page's gallery.
+    var bar = root.hasAttribute('data-own-sort') ? null : document.getElementById('scaleBar');
     if (bar) bar.insertBefore(button, bar.firstChild);
     else { var own = el('div', 'scale-bar'); own.appendChild(button); root.parentNode.insertBefore(own, root); }
     draw();

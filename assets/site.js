@@ -49,8 +49,12 @@
     });
   }
 
+  const wanted = new URLSearchParams(window.location.search).get('filter');
+  const wantedButton = filterButtons.find(button => button.dataset.filter === wanted);
   const activeFilter = document.querySelector('.filter-btn.active');
-  if (activeFilter) {
+  if (wantedButton) {
+    wantedButton.click();
+  } else if (activeFilter) {
     applyFilter(activeFilter.dataset.filter);
     if (filterActiveLabel) filterActiveLabel.textContent = activeFilter.textContent.trim();
   }

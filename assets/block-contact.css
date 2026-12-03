@@ -17,3 +17,4 @@
 .contact-block .form-status{padding:10px 12px;border:1px solid var(--acc);border-radius:6px;color:var(--acc);font:13px 'Share Tech Mono',monospace;text-align:center}
 .contact-block .form-status[hidden]{display:none}
 .contact-block .form-status.is-error{border-color:#ff6b6b;color:#ff6b6b}
+.contact-block .submit-btn span{font:inherit;color:inherit;letter-spacing:inherit}

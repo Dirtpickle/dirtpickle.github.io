@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/gallery-scale.css?v=1796335011059"><style>.gallery-open img{object-fit:contain;filter:none;background:var(--surf2)}.gallery-open:hover img{transform:none;filter:none}.gi-shade{display:none}.gi-label{flex-direction:row;align-items:center;gap:8px;padding:2px 8px;white-space:nowrap;overflow:hidden;background:rgba(0,0,0,.9)}.gi-label .gi-title,.gi-label .gi-tag{font-size:11px;line-height:1.3;margin:0;overflow:hidden;text-overflow:ellipsis}.flash-item .gi-title.flash-code{font-size:11px}.flash-item .gi-tag{font-size:11px}</style>
-
+  <link rel="stylesheet" href="assets/gallery-scale.css?v=1796340211334"><style>.gallery-open img{object-fit:contain;filter:none;background:var(--surf2)}.gallery-open:hover img{transform:none;filter:none}.gi-shade{display:none}.gi-label{flex-direction:row;align-items:center;gap:8px;padding:2px 8px;white-space:nowrap;overflow:hidden;background:rgba(0,0,0,.9)}.gi-label .gi-title,.gi-label .gi-tag{font-size:11px;line-height:1.3;margin:0;overflow:hidden;text-overflow:ellipsis}.flash-item .gi-title.flash-code{font-size:11px}.flash-item .gi-tag{font-size:11px}</style>
+  <link rel="stylesheet" href="assets/block-booking.css">
   <style>:root{--bg:#000000;--surf:#0f0f0f;--surf2:#1a1a1a;--bdr:#2a2a2a;--txt:#f5f5f5;--dim:#9a9a9a;--brt:#ffffff;--acc:#ff2d55;--acc2:#64d2ff;--grn:#30d158;}.flash-sections{background:var(--bg);padding:0 0 20px}
 .flash-note{margin:0;padding:30px 24px;text-align:center;font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--txt)}
 .flash-head{padding:26px 24px 6px;max-width:1200px;margin:0 auto}
@@ -53,11 +53,11 @@
         <a class="nav-link" href="index.html#work">Work</a>
         <a class="nav-link" href="index.html#games">Games</a>
         <a class="nav-link active" href="flash.html">Flash</a>
-        <a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-link" href="#book">Contact</a>
       </nav>
       <div class="nav-right">
         <div class="nav-tag">dirtpickle.com</div>
-        <a class="nav-cta" href="#contact">Hire Me</a>
+        <a class="nav-cta" href="#book">Hire Me</a>
       </div>
     </header>
 
@@ -76,6 +76,38 @@
       <p class="flash-note" id="flashNote">Loading flash...</p>
     </div>
 
+    <section class="contact-block booking-block" id="book">
+      <h2>Book an Appointment</h2>
+      <form id="booking-form" class="contact-form" action="https://script.google.com/macros/s/AKfycbw9M8M0ObdKasCyK7gLR1WgH_IfozJY7nKfyuI9VPtRAbkkCEQFWaFil-EZoW5jkzbR/exec" method="POST"
+       data-form="booking" data-delivery="relay" data-max-files="5" data-max-file-bytes="5242880" data-max-total-bytes="15728640">
+        <label><span>Name *</span><input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+        <label><span>Email *</span><input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+        <label><span>Phone (optional)</span><input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>
+        <label class="contact-wide"><span>Tattoo idea or description *</span><textarea name="idea" rows="5" maxlength="3000" required></textarea></label>
+        <label><span>Approximate size *</span><input type="text" name="size" placeholder="e.g. 4 x 6 inches" maxlength="100" required></label>
+        <label><span>Body placement *</span><input type="text" name="placement" placeholder="e.g. outer forearm" maxlength="100" required></label>
+        <label><span>Preferred date *</span><input type="date" name="preferred_date" required></label>
+        <div class="uploads contact-wide">
+          <style>.contact-form .uploads{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.contact-form .uploads input[type="file"]{padding:10px;font-size:14px}
+.contact-form .file-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;list-style:none;margin:0;padding:0}
+.contact-form .file-list li{display:flex;align-items:center;gap:10px;text-align:left;font-size:13px}
+.contact-form .file-list img{width:48px;height:48px;object-fit:cover;border-radius:6px;flex:none}
+.contact-form .file-list span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:none;font-size:12px}
+.contact-form .file-list button{background:none;border:1px solid var(--bdr);border-radius:6px;color:var(--txt);padding:8px 10px;cursor:pointer}</style>
+          <label><span>Reference pictures (optional, up to 5)</span>
+            <input type="file" id="booking-files" accept="image/*" multiple></label>
+          <ul id="booking-file-list" class="file-list"></ul>
+        </div>
+        <input type="text" name="_gotcha" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="_subject" value="New tattoo appointment request">
+        <button class="submit-btn" type="submit">
+          <span class="btn-text">Request Appointment</span>
+          <span class="btn-loading">Sending...</span>
+        </button>
+        <div id="booking-status" class="form-status" role="status" aria-live="polite" hidden></div>
+      </form>
+    </section>
 
     <footer class="footer" id="contact">
       <div class="footer-logo">Dirtpickle the Artist</div>
@@ -92,7 +124,7 @@
   </div>
   <script src="assets/lightbox.js"></script>
   <script src="assets/flash-gallery.js"></script>
-  <script src="assets/gallery-scale.js?v=1796335011059"></script>
-
+  <script src="assets/gallery-scale.js?v=1796340211334"></script>
+  <script src="assets/block-booking.js"></script>
 </body>
 </html>

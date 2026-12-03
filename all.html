@@ -61,7 +61,7 @@ footer{margin-top:36px;font:12px 'Share Tech Mono',monospace;color:var(--dim)}
       <h2>Get In Touch</h2>
       <p class="intro">Ready to collaborate? Send a project note and I will get back to you as soon as possible.</p>
 
-      <form id="contact-form" class="contact-form" action="https://formspree.io/f/xnngnkkn" method="POST">
+      <form id="contact-form" class="contact-form" action="https://script.google.com/macros/s/AKfycbw9M8M0ObdKasCyK7gLR1WgH_IfozJY7nKfyuI9VPtRAbkkCEQFWaFil-EZoW5jkzbR/exec" method="POST" data-form="contact" data-delivery="relay" data-max-files="5" data-max-file-bytes="5242880" data-max-total-bytes="15728640">
         <label>
           <span>Name *</span>
           <input type="text" name="name" required>
@@ -87,6 +87,18 @@ footer{margin-top:36px;font:12px 'Share Tech Mono',monospace;color:var(--dim)}
           <span>Message *</span>
           <textarea name="message" rows="6" placeholder="Tell me about your project, goals, and any specific requirements..." required></textarea>
         </label>
+        <div class="uploads contact-wide">
+          <style>.contact-form .uploads{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.contact-form .uploads input[type="file"]{padding:10px;font-size:14px}
+.contact-form .file-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;list-style:none;margin:0;padding:0}
+.contact-form .file-list li{display:flex;align-items:center;gap:10px;text-align:left;font-size:13px}
+.contact-form .file-list img{width:48px;height:48px;object-fit:cover;border-radius:6px;flex:none}
+.contact-form .file-list span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:none;font-size:12px}
+.contact-form .file-list button{background:none;border:1px solid var(--bdr);border-radius:6px;color:var(--txt);padding:8px 10px;cursor:pointer}</style>
+          <label><span>Pictures (optional, up to 5)</span>
+            <input type="file" id="contact-files" accept="image/*" multiple></label>
+          <ul id="contact-file-list" class="file-list"></ul>
+        </div>
         <input type="text" name="_gotcha" class="form-honeypot" tabindex="-1" autocomplete="off">
         <input type="hidden" name="_subject" value="New contact form submission from portfolio">
         <button class="submit-btn" type="submit">

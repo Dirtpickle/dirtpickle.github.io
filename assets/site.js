@@ -2,10 +2,7 @@
   const items = window.PORTFOLIO_ITEMS || [];
   const filters = window.PORTFOLIO_FILTERS || [];
   const gallery = document.querySelector('.gallery:not(.flash-gallery)');
-  const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
-  const filterToggle = document.querySelector('.filter-menu-toggle');
-  const filterBar = document.getElementById('filterBar');
-  const filterActiveLabel = document.querySelector('.filter-active-label');
+  const filterWrap = document.querySelector('.filter-wrap:not(.flash-filter)');
 
   function itemMatches(item, filter) {
     if (filter === 'all') return true;
@@ -29,35 +26,7 @@
     });
   }
 
-  filterButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      filterButtons.forEach(btn => btn.classList.remove('active'));
-      button.classList.add('active');
-      applyFilter(button.dataset.filter);
-      if (filterToggle && filterBar) {
-        filterBar.classList.remove('open');
-        filterToggle.setAttribute('aria-expanded', 'false');
-        if (filterActiveLabel) filterActiveLabel.textContent = button.textContent.trim();
-      }
-    });
-  });
-
-  if (filterToggle && filterBar) {
-    filterToggle.addEventListener('click', () => {
-      const isOpen = filterBar.classList.toggle('open');
-      filterToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-  }
-
-  const wanted = new URLSearchParams(window.location.search).get('filter');
-  const wantedButton = filterButtons.find(button => button.dataset.filter === wanted);
-  const activeFilter = document.querySelector('.filter-btn.active');
-  if (wantedButton) {
-    wantedButton.click();
-  } else if (activeFilter) {
-    applyFilter(activeFilter.dataset.filter);
-    if (filterActiveLabel) filterActiveLabel.textContent = activeFilter.textContent.trim();
-  }
+  if (filterWrap && window.FilterBar) window.FilterBar.connect(filterWrap, applyFilter).start();
 
   if (gallery) {
     gallery.addEventListener('click', event => {

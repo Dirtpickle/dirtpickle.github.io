@@ -9,12 +9,34 @@
 
   var T = {};
   try { T = JSON.parse(root.getAttribute('data-text') || '{}'); } catch (error) { T = {}; }
-  var SECTIONS = [
+  // Used only by an older feed that has no groups: one section per kind of design.
+  var KIND_SECTIONS = [
     { kind: 'repeatable', title: T.flashRepeatableTitle, sub: T.flashRepeatableSub },
     { kind: 'limited', title: T.flashLimitedTitle, sub: T.flashLimitedSub },
     { kind: 'one-off', title: T.flashUniqueTitle, sub: T.flashUniqueSub }
   ];
-  var feedUrl = new URL(root.getAttribute('data-feed'), window.location.href);
+  var feedUrl = resolveFeed();
+
+  // The CMS preview and localhost have no feed of their own: read the live site's feed and pictures instead.
+  // The live site keeps the address exactly as set in the CMS.
+  function isPreview() {
+    var host = window.location.hostname;
+    return window.location.protocol === 'file:' || host === 'localhost' || host === '[::1]' || /^127\./.test(host);
+  }
+  function resolveFeed() {
+    var configured = root.getAttribute('data-feed');
+    var previewOrigin = root.getAttribute('data-preview-origin');
+    var base = isPreview() && previewOrigin && !/^https?:/i.test(configured) ? previewOrigin + '/' : window.location.href;
+    return new URL(configured, base);
+  }
+
+  // Shown in the preview only, when the feed cannot be reached, so the layout can still be seen.
+  var SAMPLES = [
+    { code: 'S1', name: 'Sample one', kind: 'repeatable', price: 100, group: 'Sample group A', tags: ['sample'] },
+    { code: 'S2', name: 'Sample two', kind: 'repeatable', price: 150, group: 'Sample group A', tags: ['sample'] },
+    { code: 'S3', name: 'Sample three', kind: 'limited', price: 200, quantity: 5, remaining: 3, group: 'Sample group B', tags: ['sample'] },
+    { code: 'S4', name: 'Sample four', kind: 'one-off', price: 300, status: 'available', group: 'Sample group B', tags: ['sample'] }
+  ];
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -37,28 +59,30 @@
     return {
       code: String(raw.code || ''), name: String(raw.name || ''), image: imageUrl(raw.image),
       price: price !== null && isFinite(price) ? price : null, kind: kind, status: status, quantity: quantity, remaining: remaining,
+      group: String(raw.group || '').replace(/\s+/g, ' ').trim(),
       tags: Array.isArray(raw.tags) ? raw.tags.map(function (t) { return String(t).toLowerCase(); }).filter(Boolean) : []
     };
   }
 
-  // Filter buttons from the tags set in the app. Hidden when no design has a tag.
-  function buildTagBar(items, onPick) {
+  // The filter bar (same buttons and phone menu as the portfolio): All, then each tag in the feed, biggest first.
+  function tagFilters(items) {
     var counts = {};
-    items.forEach(function (item) { item.tags.forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
-    var names = Object.keys(counts).sort();
-    if (!names.length) return null;
-    var bar = el('div', 'flash-tags'), buttons = [];
-    function add(label, value) {
-      var b = el('button', 'flash-tag-btn', label);
-      b.type = 'button';
-      b.addEventListener('click', function () { buttons.forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); onPick(value); });
-      buttons.push(b); bar.appendChild(b);
-      return b;
+    items.forEach(function (item) {
+      item.tags.filter(function (t, i) { return t !== 'all' && item.tags.indexOf(t) === i; }).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; });
+    });
+    var tags = Object.keys(counts).sort(function (x, y) { return counts[y] - counts[x] || (x < y ? -1 : 1); });
+    return [{ key: 'all', label: T.flashTagAll, count: items.length }].concat(tags.map(function (t) { return { key: t, label: t, count: counts[t] }; }));
+  }
+
+  // The sections: each group from the app, in the order the feed lists them. A feed with no groups gets the three kinds.
+  // The heading is left out when there is only one group, since there is nothing to tell apart.
+  function sectionsFor(items) {
+    if (!items.some(function (item) { return item.group; })) {
+      return KIND_SECTIONS.map(function (def) { return { title: def.title, sub: def.sub, has: function (item) { return item.kind === def.kind; } }; });
     }
-    add(T.flashTagAll, '').classList.add('on');
-    names.forEach(function (name) { add(name, name); });
-    root.parentNode.insertBefore(bar, root);
-    return bar;
+    var names = [];
+    items.forEach(function (item) { if (names.indexOf(item.group) === -1) names.push(item.group); });
+    return names.map(function (name) { return { title: names.length > 1 ? name : '', sub: '', has: function (item) { return item.group === name; } }; });
   }
 
   function whole(value) { var n = Number(value); return value !== '' && value != null && isFinite(n) && n >= 0 ? Math.floor(n) : null; }
@@ -80,11 +104,11 @@
   function shareUrl(item) { return window.location.href.split('#')[0] + '#' + encodeURIComponent(item.code); }
   function shareButton(item) {
     var b = el('button', 'flash-share');
-    b.type = 'button'; b.setAttribute('aria-label', 'Share ' + item.code); b.setAttribute('data-copied', T.flashShare || '');
+    b.type = 'button'; b.setAttribute('aria-label', 'Share ' + (item.name || 'design')); b.setAttribute('data-copied', T.flashShare || '');
     b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"/></svg>';
     b.addEventListener('click', function (event) {
       event.stopPropagation();
-      var url = shareUrl(item), title = (item.name || item.code) + ' - flash';
+      var url = shareUrl(item), title = (item.name || 'Flash') + ' - flash';
       if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
       var done = function () { b.classList.add('copied'); setTimeout(function () { b.classList.remove('copied'); }, 1800); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link', url); });
@@ -98,14 +122,14 @@
     article.id = item.code;
     var open = el('button', 'gallery-open');
     open.type = 'button';
-    open.setAttribute('aria-label', 'Open ' + item.code);
+    open.setAttribute('aria-label', 'Open ' + (item.name || 'design'));
     if (item.image) {
       var img = el('img');
-      img.src = item.image; img.alt = item.code + (item.name ? ' - ' + item.name : ''); img.loading = 'lazy';
-      img.addEventListener('error', function () { img.remove(); open.insertBefore(el('span', 'flash-placeholder', item.code), open.firstChild); });
+      img.src = item.image; img.alt = item.name; img.loading = 'lazy';
+      img.addEventListener('error', function () { img.remove(); open.insertBefore(el('span', 'flash-placeholder', item.name), open.firstChild); });
       open.appendChild(img);
     } else {
-      open.appendChild(el('span', 'flash-placeholder', item.code));
+      open.appendChild(el('span', 'flash-placeholder', item.name));
     }
     open.appendChild(el('span', 'gi-shade'));
     var badges = el('span', 'gi-badges');
@@ -113,12 +137,12 @@
     if (statusText(item)) badges.appendChild(el('span', 'gi-badge flash-status-' + item.status, statusText(item)));
     open.appendChild(badges);
     var label = el('span', 'gi-label');
-    label.appendChild(el('span', 'gi-title flash-code', item.name || item.code));
-    label.appendChild(el('span', 'gi-tag', [item.name ? item.code : '', priceText(item), leftText(item)].filter(Boolean).join(' / ')));
+    label.appendChild(el('span', 'gi-title flash-code', item.name));
+    label.appendChild(el('span', 'gi-tag', [priceText(item), leftText(item)].filter(Boolean).join(' / ')));
     open.appendChild(label);
     function openLightbox() {
       if (!item.image || !window.PortfolioLightbox) return;
-      var caption = [item.name || item.code, item.name ? item.code : '', priceText(item), kindText(item), leftText(item), statusText(item)].filter(Boolean).join(' - ');
+      var caption = [item.name, priceText(item), kindText(item), leftText(item), statusText(item)].filter(Boolean).join(' - ');
       window.PortfolioLightbox.open({ type: 'image', full: item.image, title: caption });
     }
     item.openLightbox = openLightbox;
@@ -131,9 +155,9 @@
   function section(def, list) {
     var wrap = el('section', 'flash-section');
     var head = el('div', 'flash-head');
-    head.appendChild(el('h2', '', def.title));
-    head.appendChild(el('p', '', def.sub));
-    wrap.appendChild(head);
+    if (def.title) head.appendChild(el('h2', '', def.title));
+    if (def.sub) head.appendChild(el('p', '', def.sub));
+    if (head.firstChild) wrap.appendChild(head);
     var grid = el('div', 'gallery flash-gallery');
     list.forEach(function (item) { grid.appendChild(card(item)); });
     wrap.appendChild(grid);
@@ -149,7 +173,10 @@
     button.type = 'button';
     var MODES = [{ label: T.flashSortFeatured }, { label: T.flashSortLow, dir: 1 }, { label: T.flashSortHigh, dir: -1 }];
     var tag = '';
-    var tagBar = buildTagBar(items, function (next) { tag = next; draw(); });
+    var sections = sectionsFor(items);
+    var filterWrap = document.querySelector('.filter-wrap.flash-filter');
+    var filterBar = filterWrap && window.FilterBar ? window.FilterBar.connect(filterWrap, function (key) { tag = key === 'all' ? '' : key; draw(); }) : null;
+    if (filterBar) filterBar.setButtons(tagFilters(items));
     function ordered(list) {
       var dir = MODES[mode].dir;
       if (!dir) return list;
@@ -163,8 +190,8 @@
     function draw() {
       Array.prototype.slice.call(root.querySelectorAll('.flash-section')).forEach(function (n) { n.remove(); });
       button.textContent = MODES[mode].label;
-      SECTIONS.forEach(function (def) {
-        var list = items.filter(function (item) { return item.kind === def.kind && (!tag || item.tags.indexOf(tag) !== -1); });
+      sections.forEach(function (def) {
+        var list = items.filter(function (item) { return def.has(item) && (!tag || item.tags.indexOf(tag) !== -1); });
         if (list.length) root.appendChild(section(def, ordered(list)));
       });
     }
@@ -173,7 +200,7 @@
     var bar = root.hasAttribute('data-own-sort') ? null : document.getElementById('scaleBar');
     if (bar) bar.insertBefore(button, bar.firstChild);
     else { var own = el('div', 'scale-bar'); own.appendChild(button); root.parentNode.insertBefore(own, root); }
-    draw();
+    if (filterBar) filterBar.start(); else draw();
     openFromLink(items);
   }
 
@@ -195,5 +222,10 @@
       return response.json();
     })
     .then(show)
-    .catch(function () { note.textContent = T.flashError; });
+    .catch(function () {
+      if (!isPreview()) { note.textContent = T.flashError; return; }
+      show({ items: SAMPLES });
+      note.hidden = false;
+      note.textContent = T.flashSampleNote;
+    });
 })();

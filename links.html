@@ -58,6 +58,7 @@ a.link{padding:20px;font-size:24px}
 .contact-form{grid-template-columns:minmax(0,1fr)}
 .contact-form input[type="date"]{min-height:48px;color-scheme:dark}
 .no-upload{margin:0;font:13px 'Share Tech Mono',monospace;color:var(--dim)}
+.text-btn{margin:0 0 18px;text-align:center}
 </style>
 
 </head>
@@ -67,7 +68,7 @@ a.link{padding:20px;font-size:24px}
     <h1>Dirtpickle</h1>
     <p class="tag"></p>
 
-    <ul><li><a class="link primary" href="https://www.instagram.com/dirt.pickle/" rel="noopener noreferrer">Tattoo Gallery<small>@dirt.pickle on Instagram</small></a></li><li><a class="link primary" href="flash.html" rel="noopener noreferrer">Available Flash<small>Designs ready to tattoo</small></a></li><li><a class="link primary" href="sms:+19284760176" rel="noopener noreferrer">Text (928) 476-0176<small>Text your ideas</small></a></li><li><a class="link primary" href="#book" rel="noopener noreferrer">Book an Appointment<small>Send a request below</small></a></li><li><a class="link" href="index.html" rel="noopener noreferrer">Main Website</a></li></ul>
+    <ul><li><a class="link primary" href="https://www.instagram.com/dirt.pickle/" rel="noopener noreferrer">Tattoo Gallery<small>@dirt.pickle on Instagram</small></a></li><li><a class="link primary" href="flash.html" rel="noopener noreferrer">Available Flash<small>Designs ready to tattoo</small></a></li><li><a class="link primary" href="#book" rel="noopener noreferrer">Book an Appointment<small>Send a request below</small></a></li><li><a class="link" href="index.html" rel="noopener noreferrer">Main Website</a></li></ul>
     <section class="hours">
       <h2>Tattooing Hours</h2>
       <dl><div><dt>Saturday</dt><dd>10 AM–5 PM</dd></div><div><dt>Sunday</dt><dd>12 PM–5 PM</dd></div></dl>
@@ -77,6 +78,7 @@ a.link{padding:20px;font-size:24px}
     <section class="contact" id="book">
       <h2>Book an Appointment</h2>
       <p class="intro">Text your ideas to (928) 476-0176, or use the form below to send me an email.</p>
+      <a class="link primary text-btn" href="sms:+19284760176">Text (928) 476-0176</a>
       <form id="booking-form" class="contact-form" action="https://script.google.com/macros/s/AKfycbw9M8M0ObdKasCyK7gLR1WgH_IfozJY7nKfyuI9VPtRAbkkCEQFWaFil-EZoW5jkzbR/exec" method="POST"
        data-form="booking" data-delivery="relay" data-max-files="5" data-max-file-bytes="5242880" data-max-total-bytes="15728640">
         <label><span>Name *</span><input type="text" name="name" autocomplete="name" maxlength="100" required></label>
